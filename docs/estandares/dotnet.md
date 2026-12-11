@@ -27,11 +27,20 @@ src/Liga.Api/
 tests/Liga.Api.Tests/
 ```
 
-- Minimal API. Cada recurso expone `MapEquipos(this WebApplication app)`.
-- `Program.cs` solo arma y registra; no tiene lógica.
+- Minimal API.
+- Mientras la API sea chica (menos de 150 líneas), los endpoints viven en `Program.cs`.
+  Al pasar ese límite, cada recurso se mueve a `Endpoints/` con `MapEquipos(this WebApplication app)`.
+- La lógica que no es HTTP (validar, filtrar) va en funciones locales con nombre, no dentro de la lambda.
 - Modelos como `record` inmutables.
 - Nullable activo: `int?` para goles de partidos sin jugar, nunca `-1`.
 - Sin dependencias NuGet nuevas.
+
+## API
+
+- JSON siempre, con propiedades en `camelCase`.
+- Status: 200 (consulta), 201 con header `Location` (alta), 400 (entrada inválida), 404 (no existe).
+- Error: `{ "error": "mensaje en español" }`, nunca el stack trace.
+- Se valida el body y los parámetros de ruta antes de usarlos.
 
 ## Límites propios
 
