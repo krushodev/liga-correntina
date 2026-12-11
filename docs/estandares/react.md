@@ -29,7 +29,14 @@ src/
 
 - Solo componentes funcionales. Sin clases.
 - El componente recibe datos por props; no hace `fetch` directo (eso va en un hook).
-- Lógica pura (cálculos) fuera del componente, en funciones testeables.
+- Lógica pura (cálculos) fuera del JSX, en funciones exportadas y testeables. Puede vivir en el
+  mismo archivo del componente hasta que tenga un segundo uso; ahí se mueve a `src/<tema>.ts`.
+- Estilos en `estilos.css` con clases en `kebab-case`. Sin estilos inline.
+
+## Accesibilidad
+
+- Lo importante nunca se comunica solo con color: también con texto o `aria-label`.
+- Cada bloque con sentido propio (tarjeta, lista) usa un elemento semántico (`article`, `ul`) con nombre accesible.
 - Sin estado global ni librerías nuevas.
 
 ## Límites propios
