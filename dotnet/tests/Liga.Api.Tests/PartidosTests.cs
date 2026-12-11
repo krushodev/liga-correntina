@@ -57,4 +57,19 @@ public class PartidosTests(WebApplicationFactory<Program> factory) : IClassFixtu
         var error = await respuesta.Content.ReadFromJsonAsync<ErrorRespuesta>();
         Assert.Equal("Equipo no encontrado", error!.Error);
     }
+
+    [Fact]
+    [Trait("Category", "E2E")]
+    public async Task HU1_E2E_cargar_un_resultado_y_verlo_en_los_partidos_del_equipo()
+    {
+        var cliente = factory.CreateClient();
+        var body = new { fecha = 4, local = "camba-cua", visitante = "curupay", golesLocal = 3, golesVisitante = 1 };
+
+        var alta = await cliente.PostAsJsonAsync("/partidos", body);
+        var creado = await alta.Content.ReadFromJsonAsync<Partido>();
+        var partidos = await cliente.GetFromJsonAsync<Partido[]>("/equipos/curupay/partidos");
+
+        Assert.Equal(HttpStatusCode.Created, alta.StatusCode);
+        Assert.Equal(creado, partidos!.Last());
+    }
 }
