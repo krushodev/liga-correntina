@@ -1,7 +1,7 @@
 # Resultados y partidos de un equipo
 
 **Módulo:** dotnet
-**Estado:** aprobada
+**Estado:** implementada
 
 ## Problema
 El organizador no puede cargar el resultado de un partido ni ver los partidos de un equipo: la API solo lista equipos.
